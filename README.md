@@ -23,4 +23,4 @@
 &lt;/resources&gt;
 </code></pre>
 
-<p>With your token now inserting into the file, should can now build and run your mapbox application.</p>
+<p>With your token now inserting into the file, you can now build and run your mapbox application.</p>
