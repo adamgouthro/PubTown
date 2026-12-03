@@ -9,6 +9,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import com.example.pubtown.MainViewModel
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 
 //please commit
 
@@ -23,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.pubtown.R
+import com.example.pubtown.data.entity.pub
 
 import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
 import com.mapbox.maps.extension.compose.annotation.generated.PointAnnotation
@@ -34,8 +38,12 @@ import com.mapbox.maps.extension.compose.annotation.rememberIconImage
 fun MapScreen(viewModel: MainViewModel) {
 
     val location = viewModel.location
+
     // https://developer.android.com/reference/kotlin/androidx/compose/runtime/collectAsState.composable
     val pubs by viewModel.allPubs.collectAsState()
+
+    // https://docs.mapbox.com/help/tutorials/android-interactions/?step=4
+    var selectedPub by remember { mutableStateOf<pub?>(null) }
 
     if (location != null) {
 
@@ -75,7 +83,13 @@ fun MapScreen(viewModel: MainViewModel) {
                     pub.latitude
                 )
 
-                PointAnnotation(point = pubPoint) {
+                PointAnnotation(
+                    point = pubPoint,
+                    onClick = {
+                        selectedPub = pub
+                        true
+                    }
+                ) {
                     iconImage = marker
                     iconSize = 0.35
                 }
