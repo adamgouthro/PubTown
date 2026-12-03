@@ -2,7 +2,10 @@ package com.example.pubtown.ui.screens
 
 import android.graphics.drawable.Icon
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Card
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -40,9 +43,11 @@ fun MapScreen(viewModel: MainViewModel) {
     val location = viewModel.location
 
     // https://developer.android.com/reference/kotlin/androidx/compose/runtime/collectAsState.composable
+    // collect pub data from room
     val pubs by viewModel.allPubs.collectAsState()
 
     // https://docs.mapbox.com/help/tutorials/android-interactions/?step=4
+    // store currently selected pub
     var selectedPub by remember { mutableStateOf<pub?>(null) }
 
     if (location != null) {
@@ -59,10 +64,14 @@ fun MapScreen(viewModel: MainViewModel) {
             }
         }
 
-        MapboxMap(
-            modifier = Modifier.fillMaxSize(),
-            mapViewportState = viewportState
+        Box(
+            modifier = Modifier.fillMaxSize()
         ) {
+
+            MapboxMap(
+                modifier = Modifier.fillMaxSize(),
+                mapViewportState = viewportState
+            ) {
 //            Marker(
 //                point = point,
 //                color = Color.Red,
@@ -70,33 +79,69 @@ fun MapScreen(viewModel: MainViewModel) {
 //                stroke = Color.Black
 //            )
 
-            // Source : https://docs.mapbox.com/android/maps/guides/add-your-data/annotations/
-            val marker = rememberIconImage(key = "beer-marker", painter = painterResource(id = R.drawable.beer))
-
-            PointAnnotation(point = point) {
-                iconImage = marker
-                iconSize = 0.35
-            }
-            pubs.forEach { pub ->
-                val pubPoint = Point.fromLngLat(
-                    pub.longitude,
-                    pub.latitude
+                // Source : https://docs.mapbox.com/android/maps/guides/add-your-data/annotations/
+                val marker = rememberIconImage(
+                    key = "beer-marker",
+                    painter = painterResource(id = R.drawable.beer)
                 )
 
-                PointAnnotation(
-                    point = pubPoint,
-                    onClick = {
-                        selectedPub = pub
-                        true
-                    }
-                ) {
+                PointAnnotation(point = point) {
                     iconImage = marker
                     iconSize = 0.35
                 }
+                pubs.forEach { pub ->
+                    val pubPoint = Point.fromLngLat(
+                        pub.longitude,
+                        pub.latitude
+                    )
+
+                    PointAnnotation(
+                        point = pubPoint,
+                        onClick = {
+                            selectedPub = pub
+                            true
+                        }
+                    ) {
+                        iconImage = marker
+                        iconSize = 0.35
+                    }
+                }
             }
+            selectedPub?.let { pub ->
+
+                PubInfoCard(
+                    pub = pub,
+                    onClose = {
+                        selectedPub = null
+                    }
+                )
+            }
+        }
+
+    }
+}
+
+// display card for selected pub
+@Composable
+fun PubInfoCard(pub: pub,onClose: () -> Unit){
+
+    Card {
+
+        Column {
+
+            Text(pub.name)
+
+            Text(pub.address)
+
+            Text(pub.hours)
+
+            Text(pub.description)
         }
     }
 }
+
+
+
 
 
 
