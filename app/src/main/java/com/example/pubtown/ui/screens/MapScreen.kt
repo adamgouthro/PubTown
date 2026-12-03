@@ -5,8 +5,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import com.example.pubtown.MainViewModel
+import androidx.compose.runtime.getValue
 
 //please commit
 
@@ -32,6 +34,8 @@ import com.mapbox.maps.extension.compose.annotation.rememberIconImage
 fun MapScreen(viewModel: MainViewModel) {
 
     val location = viewModel.location
+    // https://developer.android.com/reference/kotlin/androidx/compose/runtime/collectAsState.composable
+    val pubs by viewModel.allPubs.collectAsState()
 
     if (location != null) {
 
@@ -64,6 +68,17 @@ fun MapScreen(viewModel: MainViewModel) {
             PointAnnotation(point = point) {
                 iconImage = marker
                 iconSize = 0.35
+            }
+            pubs.forEach { pub ->
+                val pubPoint = Point.fromLngLat(
+                    pub.longitude,
+                    pub.latitude
+                )
+
+                PointAnnotation(point = pubPoint) {
+                    iconImage = marker
+                    iconSize = 0.35
+                }
             }
         }
     }
