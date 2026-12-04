@@ -35,11 +35,19 @@ fun Favourites(viewModel: MainViewModel) {
 
         val favouritePubs by viewModel.favouritePubs.collectAsState()
 
-        Row(modifier = Modifier.padding(10.dp)) {
-            Text(text = "Favourites", fontSize = 35.sp, fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic)
-        }
+        Column() {
 
-        HorizontalDivider()
+            Row(modifier = Modifier.padding(10.dp)) {
+                Text(
+                    text = "Favourites",
+                    fontSize = 35.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontStyle = FontStyle.Italic
+                )
+            }
+
+            HorizontalDivider(thickness = 1.dp, color = Color.Black)
+        }
 
         LazyColumn(
 
@@ -70,9 +78,11 @@ fun Favourites(viewModel: MainViewModel) {
                         Text("Remove")
                     }
 
+                    // GO TO/SELECT BUTTON HERE
+
                 }
 
-                HorizontalDivider()
+                HorizontalDivider(thickness = 1.dp, color = Color.Black)
 
             }
 
