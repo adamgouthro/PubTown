@@ -4,7 +4,10 @@ import android.graphics.drawable.Icon
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -15,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 
 //please commit
 
@@ -113,7 +117,11 @@ fun MapScreen(viewModel: MainViewModel) {
                     pub = pub,
                     onClose = {
                         selectedPub = null
-                    }
+                    },
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .fillMaxHeight(0.35f)
                 )
             }
         }
@@ -123,11 +131,14 @@ fun MapScreen(viewModel: MainViewModel) {
 
 // display card for selected pub
 @Composable
-fun PubInfoCard(pub: pub,onClose: () -> Unit){
+fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier){
 
-    Card {
-
-        Column {
+    Card(
+        modifier = modifier
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
 
             Text(pub.name)
 
