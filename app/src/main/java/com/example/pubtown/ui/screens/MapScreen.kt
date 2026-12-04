@@ -19,6 +19,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Icon
 
 //please commit
 
@@ -31,7 +42,10 @@ import com.mapbox.maps.extension.compose.annotation.Marker
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.pubtown.R
 import com.example.pubtown.data.entity.pub
 
@@ -131,22 +145,57 @@ fun MapScreen(viewModel: MainViewModel) {
 
 // display card for selected pub
 @Composable
-fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier){
+fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier) {
 
     Card(
-        modifier = modifier
-    ) {
+        modifier = modifier,
+        shape = RoundedCornerShape(
+            topStart = 10.dp,
+            topEnd = 10.dp
+        ),
+        colors = CardDefaults.cardColors(
+            containerColor = Color(0xFFD8B4B4),
+            contentColor = Color.Black
+        )
+    ){
         Column(
-            modifier = Modifier.padding(16.dp)
-        ) {
+            modifier = Modifier
+                .padding(16.dp)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ){
 
-            Text(pub.name)
+            Text(
+                text = pub.name,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold
+            )
 
-            Text(pub.address)
+            Text(
+                text = "Address:\n ${pub.address}",
+                fontSize = 18.sp,
+                fontStyle = FontStyle.Italic
+            )
 
-            Text(pub.hours)
+            Text(
+                text = "Hours:\n ${pub.hours}",
+                fontWeight = FontWeight.Bold
+            )
 
-            Text(pub.description)
+            Text(
+                text = "Description:\n ${pub.description}",
+                fontStyle = FontStyle.Italic
+            )
+
+
+            Button(
+                onClick = onClose,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFB18A56)
+                )
+            ) {
+                Text("Close")
+            }
         }
     }
 }
