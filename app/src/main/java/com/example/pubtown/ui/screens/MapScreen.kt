@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -46,6 +47,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.pubtown.R
 import com.example.pubtown.data.entity.pub
 
@@ -103,10 +105,12 @@ fun MapScreen(viewModel: MainViewModel) {
                     painter = painterResource(id = R.drawable.beer)
                 )
 
-                PointAnnotation(point = point) {
-                    iconImage = marker
-                    iconSize = 0.35
-                }
+                // REMOVED DEFAULT MARKER IN CENTER OF HALIFAX
+//                PointAnnotation(point = point) {
+//                    iconImage = marker
+//                    iconSize = 0.35
+//                }
+
                 pubs.forEach { pub ->
                     val pubPoint = Point.fromLngLat(
                         pub.longitude,
@@ -135,7 +139,8 @@ fun MapScreen(viewModel: MainViewModel) {
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .fillMaxWidth()
-                        .fillMaxHeight(0.35f)
+                        .fillMaxHeight(0.35f),
+                    viewModel = viewModel
                 )
             }
         }
@@ -145,7 +150,7 @@ fun MapScreen(viewModel: MainViewModel) {
 
 // display card for selected pub
 @Composable
-fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier) {
+fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, viewModel: MainViewModel) {
 
     Card(
         modifier = modifier,
@@ -172,29 +177,61 @@ fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier) {
             )
 
             Text(
-                text = "Address:\n ${pub.address}",
+                text = "Address:\n${pub.address}",
                 fontSize = 18.sp,
                 fontStyle = FontStyle.Italic
             )
 
             Text(
-                text = "Hours:\n ${pub.hours}",
+                text = "Hours:\n${pub.hours}",
                 fontWeight = FontWeight.Bold
             )
 
             Text(
-                text = "Description:\n ${pub.description}",
+                text = "Description:\n${pub.description}",
                 fontStyle = FontStyle.Italic
             )
 
 
-            Button(
-                onClick = onClose,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFFB18A56)
-                )
-            ) {
-                Text("Close")
+            Row(modifier = Modifier.fillMaxWidth()) {
+
+                Button(
+                    onClick = onClose,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFB18A56)
+                    ),
+                    modifier = Modifier.padding(end = 5.dp)
+                ) {
+                    Text("Close")
+                }
+
+                // Favourite or Un-Favourite Pubs Button
+                if (pub.isfavourite == false) {
+
+                    Button(
+
+                        onClick = { viewModel.addFavourite(pub.id) },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFFB18A56)
+                        )
+                    ) {
+                        Text("Favourite")
+                    }
+
+                } else if (pub.isfavourite == true) {
+
+                    Button(
+
+                        onClick = { viewModel.removeFavourite(pub.id) },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFFB18A56)
+                        )
+                    ) {
+                        Text("Un-Favourite")
+                    }
+
+                }
+
             }
         }
     }
