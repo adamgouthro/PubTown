@@ -31,6 +31,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 
 //please commit
 
@@ -159,7 +160,7 @@ fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, vie
             topEnd = 10.dp
         ),
         colors = CardDefaults.cardColors(
-            containerColor = Color(0xFFD8B4B4),
+            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.95f),
             contentColor = Color.Black
         )
     ){

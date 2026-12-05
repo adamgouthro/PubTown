@@ -43,6 +43,7 @@ import com.example.pubtown.MainViewModel
 import com.example.pubtown.ui.screens.MapScreen
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import com.example.pubtown.ui.screens.Favourites
 import com.example.pubtown.ui.screens.Random
 
@@ -82,18 +83,19 @@ fun Navigation() {
             //Allows the top text to be centered
             CenterAlignedTopAppBar(
                 colors = topAppBarColors(
-                    containerColor = Color(0xFFB18A56),
+                    containerColor = Color(0xFF8C5832),
                     titleContentColor = Color(0xFF000000),
                 ),
                 title = {
-                    Text("Pub Town")
+                    Text("Pub Town",
+                    fontWeight = FontWeight.Bold)
                 }
             )
         },
         bottomBar = {
             NavigationBar(
                 windowInsets = NavigationBarDefaults.windowInsets,
-                containerColor = Color(0xFFB18A56))
+                containerColor = Color(0xFF8C5832))
             {
                 NavigationBarItem(
                     icon = { Icon(imageVector = Icons.Default.LocationOn, contentDescription = "MapScreen") },
@@ -107,7 +109,7 @@ fun Navigation() {
                         //Color(0xFF######) allows you to change the color by changing ###### with the hex code of the color you want
                         selectedIconColor = Color(0xFFD85045),
                         selectedTextColor = Color(0xFF000000),
-                        indicatorColor = Color(0xFFA5C271),
+                        indicatorColor = Color(0xFFA7B454),
                         unselectedIconColor = Color(0xFFD85045),
                         unselectedTextColor = Color(0xFF000000),
                     )
@@ -124,7 +126,7 @@ fun Navigation() {
                         //Color(0xFF######) allows you to change the color by changing ###### with the hex code of the color you want
                         selectedIconColor = Color(0xFFD85045),
                         selectedTextColor = Color(0xFF000000),
-                        indicatorColor = Color(0xFFA5C271),
+                        indicatorColor = Color(0xFFA7B454),
                         unselectedIconColor = Color(0xFFD85045),
                         unselectedTextColor = Color(0xFF000000),
                     )
@@ -141,7 +143,7 @@ fun Navigation() {
                         //Color(0xFF######) allows you to change the color by changing ###### with the hex code of the color you want
                         selectedIconColor = Color(0xFFD85045),
                         selectedTextColor = Color(0xFF000000),
-                        indicatorColor = Color(0xFFA5C271),
+                        indicatorColor = Color(0xFFA7B454),
                         unselectedIconColor = Color(0xFFD85045),
                         unselectedTextColor = Color(0xFF000000),
                     )
