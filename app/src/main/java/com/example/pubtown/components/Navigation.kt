@@ -53,6 +53,7 @@ import com.example.pubtown.ui.screens.Random
 import androidx.compose.ui.Alignment
 
 
+//Controls the look of all the nav buttons on the bottom bar.
 @Composable
 fun NavIcon(imageVector: ImageVector, description: String, selected: Boolean) {
     Box(

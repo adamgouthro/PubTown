@@ -160,7 +160,7 @@ fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, vie
             topEnd = 10.dp
         ),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.95f),
+            containerColor = Color(0xFFd1a17b).copy(alpha = 0.90f),
             contentColor = Color.Black
         )
     ){
@@ -199,7 +199,7 @@ fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, vie
                 Button(
                     onClick = onClose,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFB18A56)
+                        containerColor = Color(0xFF8C5832)
                     ),
                     modifier = Modifier.padding(end = 5.dp)
                 ) {
@@ -213,7 +213,7 @@ fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, vie
 
                         onClick = { viewModel.addFavourite(pub.id) },
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFFB18A56)
+                            containerColor = Color(0xFF8C5832)
                         )
                     ) {
                         Text("Favourite")
@@ -225,7 +225,7 @@ fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, vie
 
                         onClick = { viewModel.removeFavourite(pub.id) },
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFFB18A56)
+                            containerColor = Color(0xFF8C5832)
                         )
                     ) {
                         Text("Un-Favourite")
