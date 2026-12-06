@@ -7,12 +7,14 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Map
@@ -43,9 +45,28 @@ import com.example.pubtown.MainViewModel
 import com.example.pubtown.ui.screens.MapScreen
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import com.example.pubtown.ui.screens.Favourites
 import com.example.pubtown.ui.screens.Random
+import androidx.compose.ui.Alignment
+
+
+@Composable
+fun NavIcon(imageVector: ImageVector, description: String, selected: Boolean) {
+    Box(
+        modifier = Modifier
+            .size(48.dp)
+            .background(
+                color = if (selected) Color(0xFFC1CA87) else Color(0xFFA7B454),
+                shape = MaterialTheme.shapes.small
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(imageVector = imageVector, contentDescription = description)
+    }
+}
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -93,61 +114,49 @@ fun Navigation() {
             )
         },
         bottomBar = {
+            //Color(0xFF######) allows you to change the color by changing ###### with the hex code of the color you want
+            val itemColors = NavigationBarItemDefaults.colors(
+                selectedIconColor = Color(0xFFD85045),
+                selectedTextColor = Color(0xFF000000),
+                indicatorColor = Color.Transparent,
+                unselectedIconColor = Color(0xFFD85045),
+                unselectedTextColor = Color(0xFF000000),
+            )
+
             NavigationBar(
                 windowInsets = NavigationBarDefaults.windowInsets,
                 containerColor = Color(0xFF8C5832))
             {
                 NavigationBarItem(
-                    icon = { Icon(imageVector = Icons.Default.LocationOn, contentDescription = "MapScreen") },
+                    icon = { NavIcon(Icons.Default.LocationOn, "MapScreen", selectedIndex == 0) },
                     label = { Text("MapScreen") },
                     selected = selectedIndex == 0,
                     onClick = {
                         selectedIndex = 0
                         navController.navigate(route = "MapScreen")
                     },
-                    colors = NavigationBarItemDefaults.colors(
-                        //Color(0xFF######) allows you to change the color by changing ###### with the hex code of the color you want
-                        selectedIconColor = Color(0xFFD85045),
-                        selectedTextColor = Color(0xFF000000),
-                        indicatorColor = Color(0xFFA7B454),
-                        unselectedIconColor = Color(0xFFD85045),
-                        unselectedTextColor = Color(0xFF000000),
+                    colors = itemColors
                     )
-                )
                 NavigationBarItem(
-                    icon = { Icon(imageVector = Icons.Default.FavoriteBorder, contentDescription = "Favourites") },
+                    icon = { NavIcon(Icons.Default.Favorite, "Favourites", selectedIndex == 1) },
                     label = { Text("Favourites") },
                     selected = selectedIndex == 1,
                     onClick = {
                         selectedIndex = 1
                         navController.navigate(route = "Favourites")
                     },
-                    colors = NavigationBarItemDefaults.colors(
-                        //Color(0xFF######) allows you to change the color by changing ###### with the hex code of the color you want
-                        selectedIconColor = Color(0xFFD85045),
-                        selectedTextColor = Color(0xFF000000),
-                        indicatorColor = Color(0xFFA7B454),
-                        unselectedIconColor = Color(0xFFD85045),
-                        unselectedTextColor = Color(0xFF000000),
+                    colors = itemColors
                     )
-                )
                 NavigationBarItem(
-                    icon = { Icon(imageVector = Icons.Default.QuestionMark, contentDescription = "Random Pub") },
+                    icon = { NavIcon(Icons.Default.QuestionMark, "Random Pub", selectedIndex == 2) },
                     label = { Text("Random Pub") },
                     selected = selectedIndex == 2,
                     onClick = {
                         selectedIndex = 2
                         navController.navigate(route = "Random")
                     },
-                    colors = NavigationBarItemDefaults.colors(
-                        //Color(0xFF######) allows you to change the color by changing ###### with the hex code of the color you want
-                        selectedIconColor = Color(0xFFD85045),
-                        selectedTextColor = Color(0xFF000000),
-                        indicatorColor = Color(0xFFA7B454),
-                        unselectedIconColor = Color(0xFFD85045),
-                        unselectedTextColor = Color(0xFF000000),
+                    colors = itemColors
                     )
-                )
             }
         }
     )
