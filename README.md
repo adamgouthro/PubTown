@@ -19,7 +19,10 @@
   </li>
 </ol>
 
-<img width="300" alt="Preview-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/1f104977-1a04-4905-b8d9-ee9072e11ea0"></img>
+<p align="center">
+  <img width="300" alt="Preview-ezgif com-video-to-gif-converter (2)" src="https://github.com/user-attachments/assets/8de22041-27ce-4104-8dc3-16c2b2502f44" />
+  <img width="300" alt="Preview-ezgif com-video-to-gif-converter (3)" src="https://github.com/user-attachments/assets/d53ced7f-4388-4d57-9beb-16d0185464c7" />
+</p>
 
 <h2>Tech Stack</h2>
 <p>Kotlin, Jetpack Compose, Mapbox, SQLlite, Android Room</p>
