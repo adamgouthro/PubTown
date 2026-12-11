@@ -106,11 +106,6 @@ fun MapScreen(viewModel: MainViewModel) {
                     painter = painterResource(id = R.drawable.beer)
                 )
 
-                // REMOVED DEFAULT MARKER IN CENTER OF HALIFAX
-//                PointAnnotation(point = point) {
-//                    iconImage = marker
-//                    iconSize = 0.35
-//                }
 
                 pubs.forEach { pub ->
                     val pubPoint = Point.fromLngLat(
