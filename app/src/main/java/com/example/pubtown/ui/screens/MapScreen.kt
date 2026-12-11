@@ -230,38 +230,68 @@ fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, vie
                     Text("Close")
                 }
 
-                // Favourite or Un-Favourite Pubs Button
                 if (!favourited) {
-
-                    Button(
-
-                        onClick = { viewModel.addFavourite(pub.id)
-                                  onFavourited(true)
-                                  },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF8C5832)
-                        ),
-                        modifier = Modifier.padding(end = 5.dp)
+                    IconButton(
+                        onClick = {
+                            viewModel.addFavourite(pub.id)
+                            onFavourited(true)
+                        },
+                        modifier = Modifier.size(60.dp)
                     ) {
-                        Text("Favourite")
+                        Icon(
+                            painter = painterResource(R.drawable.save),
+                            contentDescription = null,
+                            tint = Color.Unspecified
+                        )
                     }
-
                 } else if (favourited) {
-
-                    Button(
-
+                    IconButton(
                         onClick = { viewModel.removeFavourite(pub.id)
-                                    onFavourited(false)},
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF8C5832)
-                        ),
-                        modifier = Modifier.padding(end = 5.dp)
+                            onFavourited(false)},
+                        modifier = Modifier.size(60.dp)
                     ) {
-                        Text("Un-Favourite")
+                        Icon(
+                            painter = painterResource(R.drawable.unsave),
+                            contentDescription = null,
+                            tint = Color.Unspecified
+                        )
                     }
-
                 }
 
+                // Favourite or Un-Favourite Pubs Button
+//                if (!favourited) {
+//
+//                    Button(
+//
+//                        onClick = { viewModel.addFavourite(pub.id)
+//                                  onFavourited(true)
+//                                  },
+//                        colors = ButtonDefaults.buttonColors(
+//                            containerColor = Color(0xFF8C5832)
+//                        ),
+//                        modifier = Modifier.padding(end = 5.dp)
+//                    ) {
+//                        Text("Favourite")
+//                    }
+//
+//                } else if (favourited) {
+//
+//                    Button(
+//
+//                        onClick = { viewModel.removeFavourite(pub.id)
+//                                    onFavourited(false)},
+//                        colors = ButtonDefaults.buttonColors(
+//                            containerColor = Color(0xFF8C5832)
+//                        ),
+//                        modifier = Modifier.padding(end = 5.dp)
+//                    ) {
+//                        Text("Un-Favourite")
+//                    }
+//
+//                }
+
+
+                // FOR THIS TO SAVE PAST THIS SCREEN IT NEEDS A TABLE IN THE DB JUST LIKE FAVOURITES
                 Image (
                     painter = painterResource(id = R.drawable.visited),
                     contentDescription = null,
