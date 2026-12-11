@@ -1,5 +1,6 @@
 package com.example.pubtown.ui.screens
 
+import android.R.attr.checked
 import android.graphics.drawable.Icon
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -21,6 +22,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -29,6 +32,8 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -53,6 +58,7 @@ import com.example.pubtown.R
 import com.example.pubtown.data.entity.pub
 
 import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
+import com.mapbox.maps.extension.compose.annotation.IconImage
 import com.mapbox.maps.extension.compose.annotation.generated.PointAnnotation
 import com.mapbox.maps.extension.compose.annotation.rememberIconImage
 
@@ -70,6 +76,8 @@ fun MapScreen(viewModel: MainViewModel) {
     // https://docs.mapbox.com/help/tutorials/android-interactions/?step=4
     // store currently selected pub
     var selectedPub by remember { mutableStateOf<pub?>(null) }
+    var visitedPubs by remember { mutableStateOf(listOf<Int>()) }
+    var favouritePubs by remember { mutableStateOf(listOf<Int>()) }
 
     if (location != null) {
 
@@ -93,24 +101,25 @@ fun MapScreen(viewModel: MainViewModel) {
                 modifier = Modifier.fillMaxSize(),
                 mapViewportState = viewportState
             ) {
-//            Marker(
-//                point = point,
-//                color = Color.Red,
-//                //stroke changes the outline of the marker
-//                stroke = Color.Black
-//            )
-
                 // Source : https://docs.mapbox.com/android/maps/guides/add-your-data/annotations/
-                val marker = rememberIconImage(
+
+                var marker = rememberIconImage(
                     key = "beer-marker",
                     painter = painterResource(id = R.drawable.beer)
                 )
 
-                // REMOVED DEFAULT MARKER IN CENTER OF HALIFAX
-//                PointAnnotation(point = point) {
-//                    iconImage = marker
-//                    iconSize = 0.35
-//                }
+                // Change Image
+                var checkedMarker = rememberIconImage(
+                        key = "check-marker",
+                        painter = painterResource(id = R.drawable.check)
+                    )
+
+                // Change Image
+                var favouriteMarker = rememberIconImage(
+                    key = "check-marker",
+                    painter = painterResource(id = R.drawable.favourite)
+                )
+
 
                 pubs.forEach { pub ->
                     val pubPoint = Point.fromLngLat(
@@ -125,7 +134,13 @@ fun MapScreen(viewModel: MainViewModel) {
                             true
                         }
                     ) {
-                        iconImage = marker
+                        iconImage = if (pub.id in visitedPubs) {
+                            checkedMarker
+                        } else if (pub.isfavourite) {
+                            favouriteMarker
+                        } else {
+                            marker
+                        }
                         iconSize = 0.35
                     }
                 }
@@ -141,7 +156,16 @@ fun MapScreen(viewModel: MainViewModel) {
                         .align(Alignment.BottomCenter)
                         .fillMaxWidth()
                         .fillMaxHeight(0.35f),
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    checked = pub.id in visitedPubs,
+                    onChecked = { isChecked ->
+                        visitedPubs = if (isChecked) visitedPubs + pub.id else visitedPubs - pub.id
+                    },
+                    favourited = pub.id in favouritePubs,
+                    onFavourited = { isFav ->
+                        favouritePubs =
+                            if (isFav) favouritePubs + pub.id else favouritePubs - pub.id
+                    }
                 )
             }
         }
@@ -151,7 +175,7 @@ fun MapScreen(viewModel: MainViewModel) {
 
 // display card for selected pub
 @Composable
-fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, viewModel: MainViewModel) {
+fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, viewModel: MainViewModel, checked: Boolean, onChecked: (Boolean) -> Unit, favourited: Boolean, onFavourited: (Boolean) -> Unit) {
 
     Card(
         modifier = modifier,
@@ -194,7 +218,7 @@ fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, vie
             )
 
 
-            Row(modifier = Modifier.fillMaxWidth()) {
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
 
                 Button(
                     onClick = onClose,
@@ -207,31 +231,52 @@ fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, vie
                 }
 
                 // Favourite or Un-Favourite Pubs Button
-                if (pub.isfavourite == false) {
+                if (!favourited) {
 
                     Button(
 
-                        onClick = { viewModel.addFavourite(pub.id) },
+                        onClick = { viewModel.addFavourite(pub.id)
+                                  onFavourited(true)
+                                  },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color(0xFF8C5832)
-                        )
+                        ),
+                        modifier = Modifier.padding(end = 5.dp)
                     ) {
                         Text("Favourite")
                     }
 
-                } else if (pub.isfavourite == true) {
+                } else if (favourited) {
 
                     Button(
 
-                        onClick = { viewModel.removeFavourite(pub.id) },
+                        onClick = { viewModel.removeFavourite(pub.id)
+                                    onFavourited(false)},
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color(0xFF8C5832)
-                        )
+                        ),
+                        modifier = Modifier.padding(end = 5.dp)
                     ) {
                         Text("Un-Favourite")
                     }
 
                 }
+
+                Image (
+                    painter = painterResource(id = R.drawable.visited),
+                    contentDescription = null,
+                    modifier = Modifier.size(75.dp).padding(start = 5.dp)
+                )
+
+                Checkbox(
+                    checked = checked,
+                    onCheckedChange = onChecked,
+                    modifier = Modifier.offset(x = (-10).dp),
+                    colors = CheckboxDefaults.colors(
+                        checkedColor = Color(0xFF8C5832),
+                        uncheckedColor = Color(0xFF8C5832)
+                    )
+                )
 
             }
         }
