@@ -19,6 +19,7 @@ import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -33,7 +34,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val repository = pubrepository(
         database.pubdao(),
         database.favouritedao(),
-        database.visiteddao()
+        database.visiteddao(),
+        database.markersdao()
     )
 
 
@@ -116,6 +118,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     // Check if a pub is visited
     fun isVisited(pubId: Int) =
         repository.isVisited(pubId)
+
+    val currentMarker: StateFlow<String> = repository.getMarker()
+        .map { it?.marker ?: "beer" }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "beer")
+
+    fun saveMarker(marker: String) {
+        viewModelScope.launch {
+            repository.saveMarker(marker)
+        }
+    }
 }
 
 

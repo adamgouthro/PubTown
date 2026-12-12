@@ -17,5 +17,5 @@ interface markersdao {
 
     // Save the selected marker
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun saveMarker(markers: Markers)
+    suspend fun saveMarker(marker: Markers)
 }

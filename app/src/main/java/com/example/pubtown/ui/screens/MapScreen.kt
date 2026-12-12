@@ -37,6 +37,7 @@ import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.LaunchedEffect
 
 //please commit
 
@@ -55,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.pubtown.R
+import com.example.pubtown.data.dao.favouritedao
 import com.example.pubtown.data.entity.pub
 
 import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
@@ -72,12 +74,21 @@ fun MapScreen(viewModel: MainViewModel) {
     // https://developer.android.com/reference/kotlin/androidx/compose/runtime/collectAsState.composable
     // collect pub data from room
     val pubs by viewModel.allPubs.collectAsState()
+    val currentMarker by viewModel.currentMarker.collectAsState()
 
     // https://docs.mapbox.com/help/tutorials/android-interactions/?step=4
     // store currently selected pub
     var selectedPub by remember { mutableStateOf<pub?>(null) }
+
     var visitedPubs by remember { mutableStateOf(listOf<Int>()) }
     var favouritePubs by remember { mutableStateOf(listOf<Int>()) }
+    // Fill both variable with visited and favourite pubs on opening
+    // Fill Lists on reload
+    // Source - https://developer.android.com/develop/ui/compose/side-effects
+    LaunchedEffect(pubs) {
+        visitedPubs = pubs.filter { it.isvisited }.map { it.id }
+        favouritePubs = pubs.filter { it.isfavourite }.map { it.id }
+    }
 
     if (location != null) {
 
@@ -108,17 +119,65 @@ fun MapScreen(viewModel: MainViewModel) {
                     painter = painterResource(id = R.drawable.beer)
                 )
 
-                // Change Image
                 var checkedMarker = rememberIconImage(
-                        key = "check-marker",
-                        painter = painterResource(id = R.drawable.check)
-                    )
+                    key = "check-marker",
+                    painter = painterResource(id = R.drawable.visitedbeer)
+                )
 
                 // Change Image
                 var favouriteMarker = rememberIconImage(
-                    key = "check-marker",
-                    painter = painterResource(id = R.drawable.favourite)
+                    key = "fav-marker",
+                    painter = painterResource(id = R.drawable.favorite_beer)
                 )
+
+                if (currentMarker == "beer") {
+                    marker =
+                        rememberIconImage(
+                        key = "beer-marker",
+                        painter = painterResource(id = R.drawable.beer),
+                    )
+                    checkedMarker = rememberIconImage(
+                        key = "check-marker",
+                        painter = painterResource(id = R.drawable.visitedbeer)
+                    )
+                    favouriteMarker = rememberIconImage(
+                        key = "fav-marker",
+                        painter = painterResource(id = R.drawable.favorite_beer)
+                    )
+
+                } else if (currentMarker == "blue") {
+                    marker =
+                        rememberIconImage(
+                            key = "beer-marker",
+                            painter = painterResource(id = R.drawable.blue)
+                        )
+                    checkedMarker =
+                        rememberIconImage(
+                            key = "check-marker",
+                            painter = painterResource(id = R.drawable.visitblue)
+                        )
+                    favouriteMarker =
+                        rememberIconImage(
+                            key = "fav-marker",
+                            painter = painterResource(id = R.drawable.favblue)
+                        )
+                } else if (currentMarker == "red") {
+                    marker =
+                        rememberIconImage(
+                            key = "beer-marker",
+                            painter = painterResource(id = R.drawable.red)
+                        )
+                    checkedMarker =
+                        rememberIconImage(
+                            key = "check-marker",
+                            painter = painterResource(id = R.drawable.visitred)
+                    )
+                    favouriteMarker =
+                        rememberIconImage(
+                            key = "fav-marker",
+                            painter = painterResource(id = R.drawable.favred)
+                    )
+                }
 
 
                 pubs.forEach { pub ->
@@ -134,14 +193,14 @@ fun MapScreen(viewModel: MainViewModel) {
                             true
                         }
                     ) {
-                        iconImage = if (pub.id in visitedPubs) {
+                        iconImage = if (pub.isvisited) {
                             checkedMarker
                         } else if (pub.isfavourite) {
                             favouriteMarker
                         } else {
                             marker
                         }
-                        iconSize = 0.35
+                        iconSize = 0.15
                     }
                 }
             }
@@ -157,14 +216,28 @@ fun MapScreen(viewModel: MainViewModel) {
                         .fillMaxWidth()
                         .fillMaxHeight(0.35f),
                     viewModel = viewModel,
+                    // Source : https://developer.android.com/develop/ui/compose/components/checkbox
                     checked = pub.id in visitedPubs,
-                    onChecked = { isChecked ->
-                        visitedPubs = if (isChecked) visitedPubs + pub.id else visitedPubs - pub.id
+                    onChecked = { isChecked -> if (isChecked)
+                        {
+                            visitedPubs = visitedPubs + pub.id
+                            viewModel.addVisited(pub.id)
+                        }
+                        else {
+                            visitedPubs = visitedPubs - pub.id
+                            viewModel.removeVisited(pub.id)
+                        }
+
                     },
                     favourited = pub.id in favouritePubs,
                     onFavourited = { isFav ->
-                        favouritePubs =
-                            if (isFav) favouritePubs + pub.id else favouritePubs - pub.id
+                            if (isFav) {
+                                favouritePubs = favouritePubs + pub.id;
+                                viewModel.addFavourite(pub.id)
+                            } else {
+                                favouritePubs = favouritePubs - pub.id;
+                                viewModel.removeFavourite(pub.id)
+                            }
                     }
                 )
             }
@@ -230,6 +303,7 @@ fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, vie
                     Text("Close")
                 }
 
+                // Doesn't stay upon screen change, needs fixing
                 if (!favourited) {
                     IconButton(
                         onClick = {
@@ -246,7 +320,9 @@ fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, vie
                     }
                 } else if (favourited) {
                     IconButton(
-                        onClick = { viewModel.removeFavourite(pub.id)
+                        // Remove from DB and Mutable list for when it reloads
+                        onClick = {
+                            viewModel.removeFavourite(pub.id)
                             onFavourited(false)},
                         modifier = Modifier.size(60.dp)
                     ) {
@@ -258,44 +334,13 @@ fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, vie
                     }
                 }
 
-                // Favourite or Un-Favourite Pubs Button
-//                if (!favourited) {
-//
-//                    Button(
-//
-//                        onClick = { viewModel.addFavourite(pub.id)
-//                                  onFavourited(true)
-//                                  },
-//                        colors = ButtonDefaults.buttonColors(
-//                            containerColor = Color(0xFF8C5832)
-//                        ),
-//                        modifier = Modifier.padding(end = 5.dp)
-//                    ) {
-//                        Text("Favourite")
-//                    }
-//
-//                } else if (favourited) {
-//
-//                    Button(
-//
-//                        onClick = { viewModel.removeFavourite(pub.id)
-//                                    onFavourited(false)},
-//                        colors = ButtonDefaults.buttonColors(
-//                            containerColor = Color(0xFF8C5832)
-//                        ),
-//                        modifier = Modifier.padding(end = 5.dp)
-//                    ) {
-//                        Text("Un-Favourite")
-//                    }
-//
-//                }
-
-
                 // FOR THIS TO SAVE PAST THIS SCREEN IT NEEDS A TABLE IN THE DB JUST LIKE FAVOURITES
                 Image (
                     painter = painterResource(id = R.drawable.visited),
                     contentDescription = null,
-                    modifier = Modifier.size(75.dp).padding(start = 5.dp)
+                    modifier = Modifier
+                        .size(75.dp)
+                        .padding(start = 5.dp)
                 )
 
                 Checkbox(
