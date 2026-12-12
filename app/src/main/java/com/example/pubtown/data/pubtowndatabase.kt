@@ -1,4 +1,6 @@
 
+
+
 package com.example.pubtown.data
 
 import android.content.Context
@@ -8,11 +10,14 @@ import androidx.room3.RoomDatabase
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.example.pubtown.data.dao.pubdao
 import com.example.pubtown.data.dao.favouritedao
+import com.example.pubtown.data.dao.visiteddao
+import com.example.pubtown.data.dao.markersdao
 import com.example.pubtown.data.entity.pub
+import com.example.pubtown.data.entity.Markers
 
 @Database(
-    entities = [pub::class],
-    version = 1,
+    entities = [pub::class, Markers::class],
+    version = 3,
     exportSchema = false
 )
 abstract class pubtowndatabase : RoomDatabase() {
@@ -20,6 +25,10 @@ abstract class pubtowndatabase : RoomDatabase() {
     abstract fun pubdao(): pubdao
 
     abstract fun favouritedao(): favouritedao
+
+    abstract fun visiteddao(): visiteddao
+
+    abstract fun markersdao(): markersdao
 
     companion object {
 

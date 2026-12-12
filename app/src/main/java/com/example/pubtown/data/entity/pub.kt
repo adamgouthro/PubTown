@@ -29,6 +29,13 @@ data class pub(
     val hours: String,
 
     @ColumnInfo(name = "isfavourite")
-    val isfavourite: Boolean = false
+    val isfavourite: Boolean = false,
+
+
+    @ColumnInfo(name = "isvisited")
+    val isvisited: Boolean = false
+
+
+
 )
 

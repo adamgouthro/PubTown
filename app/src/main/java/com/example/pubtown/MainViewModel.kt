@@ -1,4 +1,5 @@
 
+
 package com.example.pubtown
 
 
@@ -31,7 +32,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     private val repository = pubrepository(
         database.pubdao(),
-        database.favouritedao()
+        database.favouritedao(),
+        database.visiteddao()
     )
 
 
@@ -48,6 +50,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     // Get favourite pubs
     val favouritePubs: StateFlow<List<pub>> = repository.favouritePubs.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        emptyList()
+    )
+
+    // Get visited pubs
+    val visitedPubs: StateFlow<List<pub>> = repository.visitedPubs.stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(5000),
         emptyList()
@@ -89,5 +98,24 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     // Check if a pub is favourited
     fun isFavourite(pubId: Int) =
         repository.isFavourite(pubId)
+
+    // Mark a pub as visited
+    fun addVisited(pubId: Int) {
+        viewModelScope.launch {
+            repository.addVisited(pubId)
+        }
+    }
+
+    // Remove visited status from a pub
+    fun removeVisited(pubId: Int) {
+        viewModelScope.launch {
+            repository.removeVisited(pubId)
+        }
+    }
+
+    // Check if a pub is visited
+    fun isVisited(pubId: Int) =
+        repository.isVisited(pubId)
 }
+
 
