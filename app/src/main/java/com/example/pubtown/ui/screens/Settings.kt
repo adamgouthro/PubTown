@@ -35,6 +35,14 @@ fun Settings(viewModel: MainViewModel) {
 
         HorizontalDivider(thickness = 1.dp, color = Color.Black)
 
+        Text(
+            text = "Custom Markers",
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+            fontStyle = FontStyle.Italic,
+            modifier = Modifier.padding(top = 5.dp)
+        )
+
         Row (modifier = Modifier.fillMaxWidth().padding(10.dp),
             horizontalArrangement = Arrangement.SpaceEvenly) {
 

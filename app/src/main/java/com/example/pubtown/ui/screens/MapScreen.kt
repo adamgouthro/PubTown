@@ -118,13 +118,10 @@ fun MapScreen(viewModel: MainViewModel) {
                     key = "beer-marker",
                     painter = painterResource(id = R.drawable.beer)
                 )
-
                 var checkedMarker = rememberIconImage(
                     key = "check-marker",
                     painter = painterResource(id = R.drawable.visitedbeer)
                 )
-
-                // Change Image
                 var favouriteMarker = rememberIconImage(
                     key = "fav-marker",
                     painter = painterResource(id = R.drawable.favorite_beer)
@@ -303,7 +300,6 @@ fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, vie
                     Text("Close")
                 }
 
-                // Doesn't stay upon screen change, needs fixing
                 if (!favourited) {
                     IconButton(
                         onClick = {
@@ -334,7 +330,6 @@ fun PubInfoCard(pub: pub,onClose: () -> Unit, modifier: Modifier = Modifier, vie
                     }
                 }
 
-                // FOR THIS TO SAVE PAST THIS SCREEN IT NEEDS A TABLE IN THE DB JUST LIKE FAVOURITES
                 Image (
                     painter = painterResource(id = R.drawable.visited),
                     contentDescription = null,
