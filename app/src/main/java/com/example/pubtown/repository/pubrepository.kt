@@ -4,12 +4,14 @@ package com.example.pubtown.repository
 
 import com.example.pubtown.data.dao.pubdao
 import com.example.pubtown.data.dao.favouritedao
+import com.example.pubtown.data.dao.visiteddao
 import com.example.pubtown.data.entity.pub
 import kotlinx.coroutines.flow.Flow
 
 class pubrepository(
     private val pubdao: pubdao,
-    private val favouritedao: favouritedao
+    private val favouritedao: favouritedao,
+    private val visiteddao: visiteddao
 ) {
 
     // Get all pubs
@@ -17,6 +19,9 @@ class pubrepository(
 
     // Get favourite pubs
     val favouritePubs: Flow<List<pub>> = favouritedao.getFavourites()
+
+    // Get visited pubs
+    val visitedPubs: Flow<List<pub>> = visiteddao.getVisited()
 
     // Search pubs
     fun searchPubs(searchQuery: String): Flow<List<pub>> {
@@ -36,5 +41,20 @@ class pubrepository(
     // Check if a pub is favourited
     fun isFavourite(pubId: Int): Flow<Boolean> {
         return favouritedao.isFavourite(pubId)
+    }
+
+    // Mark a pub as visited
+    suspend fun addVisited(pubId: Int) {
+        visiteddao.addVisited(pubId)
+    }
+
+    // Remove visited status from a pub
+    suspend fun removeVisited(pubId: Int) {
+        visiteddao.removeVisited(pubId)
+    }
+
+    // Check if a pub is visited
+    fun isVisited(pubId: Int): Flow<Boolean> {
+        return visiteddao.isVisited(pubId)
     }
 }
