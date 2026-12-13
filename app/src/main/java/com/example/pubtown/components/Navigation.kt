@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.QuestionMark
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -50,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.pubtown.ui.screens.Favourites
 import com.example.pubtown.ui.screens.Random
+import com.example.pubtown.ui.screens.Settings
 import androidx.compose.ui.Alignment
 
 
@@ -158,6 +160,16 @@ fun Navigation() {
                     },
                     colors = itemColors
                     )
+                NavigationBarItem(
+                    icon = { NavIcon(Icons.Default.Settings, "Settings", selectedIndex == 2) },
+                    label = { Text("Settings") },
+                    selected = selectedIndex == 3,
+                    onClick = {
+                        selectedIndex = 3
+                        navController.navigate(route = "Settings")
+                    },
+                    colors = itemColors
+                )
             }
         }
     )
@@ -175,6 +187,9 @@ fun Navigation() {
             }
             composable(route = "Random") {
                 Random(viewModel)
+            }
+            composable(route = "Settings") {
+                Settings(viewModel)
             }
         }
     }
