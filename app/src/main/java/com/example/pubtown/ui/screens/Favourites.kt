@@ -41,6 +41,23 @@ fun Favourites(viewModel: MainViewModel) {
 
         val favouritePubs by viewModel.favouritePubs.collectAsState()
 
+        // checker for no pubs saved on favourites list
+        if (favouritePubs.isEmpty()) {
+
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "No favourite pubs saved",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            return
+        }
+
         Column() {
 
             Row(modifier = Modifier.padding(10.dp)) {
