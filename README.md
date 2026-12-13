@@ -20,8 +20,11 @@
 </ol>
 
 <p align="left">
-  <img width="300" alt="Preview-ezgif com-video-to-gif-converter (2)" src="https://github.com/user-attachments/assets/8de22041-27ce-4104-8dc3-16c2b2502f44" />
-  <img width="300" alt="Preview-ezgif com-video-to-gif-converter (3)" src="https://github.com/user-attachments/assets/d53ced7f-4388-4d57-9beb-16d0185464c7" />
+  <!-- <img width="300" alt="Preview-ezgif com-video-to-gif-converter (2)" src="https://github.com/user-attachments/assets/8de22041-27ce-4104-8dc3-16c2b2502f44" />
+  <img width="300" alt="Preview-ezgif com-video-to-gif-converter (3)" src="https://github.com/user-attachments/assets/d53ced7f-4388-4d57-9beb-16d0185464c7" /> -->
+  <img width="250" alt="VideoProject16-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/7b8b058e-2dae-4a8a-89b7-8155e1d5c9c9" />
+  <img width="250" alt="VideoProject16-ezgif com-video-to-gif-converter (1)" src="https://github.com/user-attachments/assets/4c5ca126-8369-42a6-a47d-01a7c18869cc" />
+  <img width="250" alt="VideoProject16-ezgif com-video-to-gif-converter (2)" src="https://github.com/user-attachments/assets/26683c39-12de-4b04-9969-ae02bf5c1c35" />
 </p>
 
 <h2>Tech Stack</h2>
